@@ -4,11 +4,11 @@
 
 **Release 1.0 · Windows & Linux / Steam Deck · English & Deutsch**
 
-[![release](https://img.shields.io/github/v/release/Yukitus86/quadrillion-carrots-savegame-editor?label=release&color=0078D6)](https://github.com/Yukitus86/quadrillion-carrots-savegame-editor/releases/latest)
-[![downloads](https://img.shields.io/github/downloads/Yukitus86/quadrillion-carrots-savegame-editor/total?label=downloads&color=4c1)](https://github.com/Yukitus86/quadrillion-carrots-savegame-editor/releases)
+[![Latest release](https://badgen.net/github/tag/Yukitus86/quadrillion-carrots-savegame-editor?label=release&color=blue)](../../releases/latest)
+[![Downloads](https://badgen.net/github/assets-dl/Yukitus86/quadrillion-carrots-savegame-editor/total)](../../releases)
 ![Windows x64](https://img.shields.io/badge/Windows-x64-0078D6)
 ![Linux x64](https://img.shields.io/badge/Linux-x64-FCC624)
-[![license](https://img.shields.io/github/license/Yukitus86/quadrillion-carrots-savegame-editor?label=license&color=4c1)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Edit money, upgrades, tools, robots, fields, mandrakes and more – on the game's **own in-game map**,
 with the game's **own icons and texts**, in a dark futuristic HUD design.
