@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Linux / Steam Deck build (Avalonia). Save format, game data and all pages are shared with the Windows (WPF) project. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>QuadrillionCarrotsEditor</AssemblyName>
+    <RootNamespace>QCEditor</RootNamespace>
+    <DefineConstants>$(DefineConstants);AVALONIA</DefineConstants>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Product>Quadrillion Carrots Savegame Editor</Product>
+    <Copyright>Release 1.0</Copyright>
+    <ApplicationIcon>..\QuadrillionCarrotsEditor\app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CS0105;CS8632;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.22" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.22" />
+    <PackageReference Include="Material.Icons.Avalonia" Version="2.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\QuadrillionCarrotsEditor\Core\**\*.cs" Link="Shared\Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\QuadrillionCarrotsEditor\Nrbf\*.cs" Link="Shared\Nrbf\%(Filename)%(Extension)" />
+    <Compile Include="..\QuadrillionCarrotsEditor\UI\Page.cs" Link="Shared\UI\Page.cs" />
+    <Compile Include="..\QuadrillionCarrotsEditor\UI\Pages\*.cs" Link="Shared\UI\Pages\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\QuadrillionCarrotsEditor\Core\Data\objects.tsv" LogicalName="objects.tsv" Link="Shared\objects.tsv" />
+    <AvaloniaResource Include="..\QuadrillionCarrotsEditor\logo.png" Link="Assets\logo.png" />
+    <AvaloniaResource Include="..\QuadrillionCarrotsEditor\app.ico" Link="Assets\app.ico" />
+  </ItemGroup>
+
+</Project>
