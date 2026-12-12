@@ -49,6 +49,18 @@ public sealed class CreaturesPage : PageBase
         strip.Children.Add(Ui.Card(actions, new Thickness(16, 12, 16, 12)));
         root.Children.Add(strip.M(0, 14, 0, 0));
 
+        // ================= boss encounters (game update Dec 12 2026)
+        var bosses = w.Entries("BossEncounters");
+        if (bosses.Count > 0)
+        {
+            root.Children.Add(Ui.Section(Loc.T($"Bosskämpfe ({bosses.Count})", $"Boss fights ({bosses.Count})"),
+                Loc.T("Lebenspunkte und Kampfstatus. „1 LP“ lässt dich den Boss mit einem Treffer selbst besiegen.",
+                      "Health and fight state. “1 HP” lets you finish the boss yourself with a single hit.")));
+            var bgrid = new AdaptiveGrid { MinItemWidth = 420, MaxColumns = 2 };
+            foreach (var (bid, b) in bosses) bgrid.Children.Add(BossCard(s, bid, b));
+            root.Children.Add(bgrid);
+        }
+
         // ================= map + inspector
         var map = new MapView(880);
         map.AddCategory(new("mandra", MandraPlural, "#Mandragora", Ui.PurpleC));
@@ -130,6 +142,71 @@ public sealed class CreaturesPage : PageBase
         if (bombs.Count == 0) wrap.Children.Add(Ui.Mute(Loc.T("Keine explosiven Karotten im Spielstand.", "No explosive carrots in this save."), 12));
         root.Children.Add(Ui.Card(wrap, new Thickness(14, 14, 8, 8)));
         return root;
+    }
+
+    // ------------------------------------------------------------------ bosses
+
+    /// <summary>Full health of a fresh boss as written by the game (Elden Mandrake, Dec 2026 update).</summary>
+    private const int BossFullHealth = 5000;
+
+    private static string BossName(string id)
+    {
+        // the only boss so far; keys look like "<guid>/BossEncounter"
+        var name = GameText.T("boss.elden-mandrake.name", "Uralte Alraune", "Elden Mandrake");
+        return name;
+    }
+
+    // AwakeningStarted is serialized as a boxed System.Boolean (MemberPrimitiveTyped), not as a plain primitive.
+    private static bool? BoxedBool(ClassNode n, string m)
+        => !n.Has(m) ? null : n[m] switch { bool b => b, PrimTypedNode p when p.Value is bool b => b, _ => null };
+
+    private static void SetBoxedBool(ClassNode n, string m, bool v)
+    {
+        if (n[m] is PrimTypedNode p && p.Type == PrimType.Boolean) p.Value = v;
+        else if (n[m] is bool) n.Set(m, v);
+    }
+
+    private static Border BossCard(Session s, string id, ClassNode b)
+    {
+        var c = Ui.DangerC;
+        int hp = (int)b.Num("Health");
+        bool released = b.Bool("RewardReleased");
+        bool awake = BoxedBool(b, "AwakeningStarted") == true;
+        var chip = released ? Ui.Chip(Loc.T("Besiegt", "Defeated"), Ui.LeafC, "@star")
+                 : awake ? Ui.Chip(Loc.T("Erwacht", "Awake"), Ui.DangerC, "@mandragora")
+                 : Ui.Chip(Loc.T("Schläft noch", "Still asleep"), Ui.InfoC, "@mandragora");
+        var head = Ui.Split(
+            Ui.Row(Ui.IconTile("$Mandragora", c, 46, 20).M(0, 0, 12, 0),
+                   Ui.Stack(Ui.Text(BossName(id), 15, null, FontWeights.SemiBold), Ui.Mute(World.ShortId(id), 10.5).Tip(id))),
+            chip);
+        var body = Ui.Stack(head, Ui.Divider(12, 8));
+        if (b.Has("Health"))
+            body.Children.Add(Ui.SettingRow(Loc.T("Lebenspunkte", "Health"),
+                Ui.Num(hp, v => { b.Set("Health", v); s.Changed(); }, 0, 1e9, 0, 120)));
+        if (b.Has("PartialDamage"))
+            body.Children.Add(Ui.SettingRow(Loc.T("Angesammelter Teilschaden", "Accumulated partial damage"),
+                Ui.Num(b.Num("PartialDamage"), v => { b.Set("PartialDamage", v); s.Changed(); }, 0, 1e9, 2, 120, 0.1)));
+        if (b.Has("DamageBeforeArenaField"))
+            body.Children.Add(Ui.SettingRow(Loc.T("Schaden vor dem Arena-Feld", "Damage before arena field"),
+                Ui.Num(b.Num("DamageBeforeArenaField"), v => { b.Set("DamageBeforeArenaField", v); s.Changed(); }, 0, 1e9, 0, 120)));
+        var aw = BoxedBool(b, "AwakeningStarted");
+        if (aw != null)
+            body.Children.Add(Ui.SettingRow(Loc.T("Erwachen begonnen", "Awakening started"), Ui.Toggle(null, aw.Value, v => { SetBoxedBool(b, "AwakeningStarted", v); s.Changed(); })));
+        foreach (var (f, de, en) in new[] { ("RewardReleased", "Belohnung freigegeben", "Reward released"), ("HasArenaRewardState", "Arena-Belohnungsstatus vorhanden", "Has arena reward state") })
+            if (b.Has(f)) body.Children.Add(Ui.SettingRow(Loc.T(de, en), Ui.Toggle(null, b.Bool(f), v => { b.Set(f, v); s.Changed(); })));
+        body.Children.Add(Ui.Row(
+            Ui.Btn(Loc.T("1 LP", "1 HP"), () => { b.Set("Health", 1); s.Changed(); s.Refresh(); s.Toast(Loc.T("Boss hat nur noch 1 Lebenspunkt", "Boss is down to 1 HP")); }, "@target").M(0, 0, 8, 0),
+            Ui.Ghost(Loc.T("Kampf zurücksetzen", "Reset fight"), () =>
+            {
+                b.Set("Health", BossFullHealth);
+                if (b.Has("PartialDamage")) b.Set("PartialDamage", 0);
+                if (b.Has("DamageBeforeArenaField")) b.Set("DamageBeforeArenaField", 0);
+                if (BoxedBool(b, "AwakeningStarted") != null) SetBoxedBool(b, "AwakeningStarted", false);
+                s.Changed(); s.Refresh(); s.Toast(Loc.T("Bosskampf zurückgesetzt", "Boss fight reset"));
+            }, "")).M(0, 8, 0, 0));
+        body.Children.Add(Ui.Mute(Loc.T("Besiegen bitte im Spiel – so werden Beute und Erfolge korrekt ausgelöst.",
+                                        "Finish the boss in-game so loot and achievements trigger correctly."), 11, true).M(0, 8, 0, 0));
+        return Ui.Card(body, new Thickness(16), c);
     }
 
     // ------------------------------------------------------------------ helpers

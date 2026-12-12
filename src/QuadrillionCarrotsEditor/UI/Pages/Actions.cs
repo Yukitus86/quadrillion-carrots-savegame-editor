@@ -64,6 +64,16 @@ public static class Actions
         return n;
     }
 
+    /// <summary>Clears RobotSave.IsBroken (added with the Dec 12 2026 game update).</summary>
+    public static int RepairRobots(Session s)
+    {
+        int n = 0;
+        foreach (var (_, r) in s.W.Entries("Robots"))
+            if (r.Has("IsBroken") && r.Bool("IsBroken")) { r.Set("IsBroken", false); n++; }
+        s.Changed();
+        return n;
+    }
+
     public static int WakeRobots(Session s)
     {
         int n = 0;

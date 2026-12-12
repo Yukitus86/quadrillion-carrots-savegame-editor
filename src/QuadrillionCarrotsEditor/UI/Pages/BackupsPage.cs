@@ -90,7 +90,7 @@ public sealed class BackupsPage : PageBase
     {
         var body = Ui.Stack(
             Ui.Display("QUADRILLION CARROTS SAVEGAME EDITOR", 18),
-            Ui.Row(Ui.Chip(Loc.T("Release-Version 1.0", "Release version 1.0"), Ui.AccentC, "").M(0, 0, 8, 0),
+            Ui.Row(Ui.Chip(Loc.T("Release-Version 1.1", "Release version 1.1"), Ui.AccentC, "").M(0, 0, 8, 0),
                    Ui.Chip(Loc.T("Fan-Tool · Open Source", "Fan tool · open source"), Ui.Hex("#3FE0FF"), "")).M(0, 8, 0, 4),
             Ui.Dim(Loc.T("Fan-Tool, nicht mit OWN IT SOLUTIONS verbunden. Karte, Icons und Texte liest es zur Laufzeit aus deiner eigenen Spielinstallation.",
                           "Fan tool, not affiliated with OWN IT SOLUTIONS. It reads map, icons and texts from your own game installation at runtime."), 12.5, true).M(0, 6, 0, 0),

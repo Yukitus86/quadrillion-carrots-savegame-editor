@@ -2,7 +2,7 @@
 
 # 🥕 Quadrillion Carrots – Savegame Editor
 
-**Release 1.0 · Windows & Linux / Steam Deck · English & Deutsch**
+**Release 1.1 · Windows & Linux / Steam Deck · English & Deutsch**
 
 [![Latest release](https://badgen.net/github/tag/Yukitus86/quadrillion-carrots-savegame-editor?label=release&color=blue)](../../releases/latest)
 [![Downloads](https://badgen.net/github/assets-dl/Yukitus86/quadrillion-carrots-savegame-editor/total)](../../releases)
@@ -31,8 +31,9 @@ with the game's **own icons and texts**, in a dark futuristic HUD design.
 5. [Saving & backups](#saving--backups)
 6. [Troubleshooting](#troubleshooting)
 7. [FAQ](#faq)
-8. [Building from source](#building-from-source)
-9. [Kurzanleitung (Deutsch)](#-kurzanleitung-deutsch)
+8. [Changelog](#changelog)
+9. [Building from source](#building-from-source)
+10. [Kurzanleitung (Deutsch)](#-kurzanleitung-deutsch)
 
 ---
 
@@ -43,9 +44,9 @@ with the game's **own icons and texts**, in a dark futuristic HUD design.
 | 🗺️ **In-game map** | Every field, sell point, chest, coin pile, target, collectable, gate, teleport stone, robot and your own position – clickable, zoomable, with surface and cave layer and the game's fog of war. |
 | ⬆️ **All 59 upgrades** | In 14 groups with the game's icons, names and descriptions, values and costs per level. One click sets a level. |
 | 🔧 **Tools** | Unlock / equip all 9 tools (incl. the hidden Drone Swarm and the Golden Grenade Launcher) and edit tool statistics. |
-| 🤖 **Robots** | Change type, wake up, show on map, bring to you or teleport yourself next to them. |
+| 🤖 **Robots** | Change type, wake up, repair broken robots, show on map, bring to you or teleport yourself next to them. |
 | 🌱 **Fields** | Pulled / total / sold per field, grouped by zone, “harvest all” in one click. |
-| 🥕 **Creatures & hazards** | Mandrakes (state, health, position) and explosive carrots on the map – tame or defuse them. |
+| 🥕 **Creatures & hazards** | Boss fight (Elden Mandrake: health, fight state), mandrakes (state, health, position) and explosive carrots on the map – tame or defuse them. |
 | 📊 **Statistics, achievements, game settings** | Lifetime counters, local achievements and *all* values of `Settings.u.json`, even ones the game menu doesn't offer. |
 | 🧬 **Expert mode** | The complete object tree of `World.bin` – every single value editable. |
 | 💾 **Safe** | Lossless save format handling, automatic backup before every save (last 40 kept), one-click restore. |
@@ -64,8 +65,8 @@ Go to **[Releases](https://github.com/Yukitus86/quadrillion-carrots-savegame-edi
 
 | System | File | Size |
 |---|---|---|
-| **Windows 10 / 11** | `QuadrillionCarrotsEditor-v1.0-Windows.zip` (contains one `.exe`) | ~53 MB |
-| **Linux / Steam Deck** | `QuadrillionCarrotsEditor-v1.0-Linux-x64.tar.gz` | ~40 MB |
+| **Windows 10 / 11** | `QuadrillionCarrotsEditor-v1.1-Windows.zip` (contains one `.exe`) | ~53 MB |
+| **Linux / Steam Deck** | `QuadrillionCarrotsEditor-v1.1-Linux-x64.tar.gz` | ~40 MB |
 
 Nothing else needs to be installed – .NET is included in the single file.
 
@@ -84,9 +85,9 @@ Nothing else needs to be installed – .NET is included in the single file.
 > report whether it works.
 
 1. Steam Deck: switch to **Desktop Mode** (Power button → *Switch to Desktop*).
-2. Download `QuadrillionCarrotsEditor-v1.0-Linux-x64.tar.gz` and extract it (right-click → *Extract here*), or in a terminal:
+2. Download `QuadrillionCarrotsEditor-v1.1-Linux-x64.tar.gz` and extract it (right-click → *Extract here*), or in a terminal:
    ```bash
-   tar -xzf QuadrillionCarrotsEditor-v1.0-Linux-x64.tar.gz
+   tar -xzf QuadrillionCarrotsEditor-v1.1-Linux-x64.tar.gz
    ./QuadrillionCarrotsEditor
    ```
 3. If it doesn't start by double-click: right-click the file → *Properties → Permissions →* tick *Is executable*
@@ -133,7 +134,8 @@ Special: the hidden *Golden Grenade Launcher* and the *Beacon* position.
 ### Robots
 ![Robots](docs/screenshots/robots.jpg)
 
-Counts and statistics per robot type, and one card per robot: type, sleeping, on map, propeller, position.
+Counts and statistics per robot type, and one card per robot: type, sleeping, on map, propeller, broken, position.
+**Repair all** fixes every broken robot (new in game update of Dec 12, 2026).
 **Bring to me** puts the robot next to you, **Teleport me** puts you next to the robot.
 
 ### World & map
@@ -155,6 +157,9 @@ Counts and statistics per robot type, and one card per robot: type, sleeping, on
 Mandrakes and explosive carrots on the map. Colours: blue = sleeping, yellow = screaming, orange = running, pink = escaping, red = dead.
 Compact table for state / health / map visibility, **Put all mandrakes to sleep**, **Defuse all explosives**.
 Explosive carrot chips: left-click toggles armed/defused, right-click shows it on the map.
+
+**Boss fights** (since the game update of Dec 12, 2026): health, partial damage and fight state of the *Elden Mandrake*.
+**1 HP** leaves the boss one hit from defeat – finish it in-game so loot and achievements trigger. **Reset fight** restores full health.
 
 ### Statistics · Achievements · Game settings · Expert mode
 | | |
@@ -245,15 +250,27 @@ If Steam Cloud asks which save to keep, choose the **local** one.
 
 ---
 
+## Changelog
+
+**1.1** – support for the game update of Dec 12, 2026
+- Boss fights (*Elden Mandrake*) on the Creatures page: health, partial damage, awakening / reward state, *1 HP* and *Reset fight*.
+- Robots: new *Broken* flag per robot and *Repair all*.
+- Map icon renamed by the update is picked up again.
+- Saves written by the new game version (new `BossEncounters`, `FallingRafts`, `IsBroken` fields) load and save losslessly; older saves keep working.
+
+**1.0** – first release.
+
+---
+
 ## Building from source
 
 Requires the .NET 10 SDK.
 
 ```powershell
-.\publish.ps1 -Version 1.0
+.\publish.ps1 -Version 1.1
 ```
 
-Creates `release\v1.0\Windows\…` and `release\v1.0\Linux\…`.
+Creates `release\v1.1\Windows\…` and `release\v1.1\Linux\…`.
 `src/QuadrillionCarrotsEditor` is the Windows (WPF) app; `src/QuadrillionCarrotsEditor.Linux` (Avalonia) shares the
 save format code, game data and all pages with it.
 
@@ -272,7 +289,7 @@ save format code, game data and all pages with it.
 
 <div align="center">
 
-**Release 1.0** · Fan-made tool, not affiliated with OWN IT SOLUTIONS or TryMyGames.
+**Release 1.1** · Fan-made tool, not affiliated with OWN IT SOLUTIONS or TryMyGames.
 No game files are included – map, icons and texts are read from your own installation at runtime.
 
 </div>

@@ -11,7 +11,7 @@ namespace QCEditor.Core;
 /// </summary>
 public static class GameAssets
 {
-    private const int CacheVersion = 1;
+    private const int CacheVersion = 2;
 
     public static string DataDir { get; private set; }
     public static string CacheDir { get; private set; }
@@ -27,7 +27,7 @@ public static class GameAssets
         "Luck", "Mandragora", "MaxDamage", "MaxInteract", "MaxPickup", "Number of Robots", "Pitchfork", "Player", "Propeller", "Radius",
         "Rake Pickup Count", "Rake", "Reach", "Robot Collector", "Robot Hauler", "Robot Plucker", "SellPoints", "ShowCooldown", "Sprint",
         "Strike Length", "Throw Distance", "Throw Rate", "Toss_0", "UltimatePoint", "Vacuum", "Work Speed", "Income icon", "Marker_Player",
-        "Field bonus check earned", "Map layer icon", "Vector carrot",
+        "Field bonus check earned", "Map layer icon", "MapLayer_Normal", "Vector carrot",
     };
 
     /// <summary>Zone GUID → fog texture name (WorldMapArt_Surface / _Cave in the game files).</summary>
@@ -44,7 +44,9 @@ public static class GameAssets
         ["f5a7c144d8c3478e9d256044c2208c3c"] = "Map_Cave",
     };
 
-    public static string IconPath(string name) => Ready ? Existing(Path.Combine(CacheDir, "icons", Safe(name) + ".png")) : null;
+    public static string IconPath(string name) => !Ready ? null
+        : Existing(Path.Combine(CacheDir, "icons", Safe(name) + ".png"))
+          ?? (name == "Map layer icon" ? Existing(Path.Combine(CacheDir, "icons", "MapLayer_Normal.png")) : null); // sprite renamed in the Dec 12 2026 update
     public static string MapPath(MapLayer l) => Ready ? Existing(Path.Combine(CacheDir, "map", l == MapLayer.Cave ? "cave.png" : "surface.png")) : null;
     public static string FogPath(string zoneGuid) => Ready ? Existing(Path.Combine(CacheDir, "map", "zone_" + zoneGuid + ".png")) : null;
     public static string TextsPath => Ready ? Existing(Path.Combine(CacheDir, "loc.tsv")) : null;
