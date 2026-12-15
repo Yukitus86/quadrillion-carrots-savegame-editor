@@ -49,6 +49,8 @@ public sealed class WorldPage : PageBase
         new(MapKind.EnergyBall, "misc", null, "EnergyBallDeliveries", null, "", Ui.Hex("#7EE0C0"), "Energiekugel", "Energy ball", "Geliefert", "Delivered", "Offen", "Open"),
         new(MapKind.Prop, "misc", null, "PullableProps", null, "#Vector carrot", Ui.AccentC, "Riesenkarotte", "Giant carrot", "Bekannt", "Known", "Unberührt", "Untouched"),
         new(MapKind.Safe, "misc", null, null, null, "", Ui.GoldC, "Tresor", "Safe", "", "", "", ""),
+        new(MapKind.Raft, "misc", null, null, null, "@portal", Ui.InfoC, "Schwebendes Floß", "Floating raft", "", "", "", ""),
+        new(MapKind.Boss, "boss", null, null, null, "#Mandragora", Ui.DangerC, "Uralte Alraune (Boss)", "Elden Mandrake (boss)", "", "", "", ""),
     };
 
     // remembered between refreshes
@@ -70,6 +72,7 @@ public sealed class WorldPage : PageBase
         map.AddCategory(new("key", Loc.T("Schlüssel", "Keys"), "#Key", Ui.InfoC));
         map.AddCategory(new("gate", Loc.T("Tore", "Gates"), "@gate", Ui.Hex("#FFB86B")));
         map.AddCategory(new("travel", Loc.T("Reisen", "Travel"), "@portal", Ui.PurpleC, false));
+        map.AddCategory(new("boss", Loc.T("Boss", "Boss"), "#Mandragora", Ui.DangerC));
         map.AddCategory(new("robot", Loc.T("Roboter", "Robots"), "#Robot_Collector", Ui.Hex("#7BE07B")));
         map.AddCategory(new("misc", Loc.T("Sonstiges", "Other"), "#Fountain", Ui.Hex("#7EE0C0"), false));
         map.AddCategory(new("player", Loc.T("Du", "You"), "#Player", Ui.PinkC));
@@ -281,7 +284,7 @@ public sealed class WorldPage : PageBase
     {
         var w = s.W;
         var st = new StackPanel();
-        var zoneLbl = Ui.Mute(FormattableString.Invariant($"X {m.X:0.0}  ·  Z {m.Z:0.0}") + (m.Layer == MapLayer.Cave ? "  ·  " + GameText.T("zone.cave.name", "Höhle", "Cave") : ""), 10.5);
+        var zoneLbl = Ui.Mute(FormattableString.Invariant($"X {m.X:0.0}  ·  Z {m.Z:0.0}") + (m.Layer != MapLayer.Surface ? "  ·  " + MapData.LayerName(m.Layer) : ""), 10.5);
         zoneLbl.FontFamily = Ui.Mono;
         st.Children.Add(Ui.Columns((Ui.IconTile(m.Glyph, m.Color, 46, 20).M(0, 0, 14, 0), 0), (Ui.Stack(Ui.Text(m.Title, 15, null, FontWeights.SemiBold, true), zoneLbl), 1)));
         if (!string.IsNullOrEmpty(m.Sub)) st.Children.Add(Ui.Chip(m.Sub, m.Done ? m.Color : Ui.Hex("#7D8BA3"), m.Done ? "" : null).M(0, 12, 0, 0));

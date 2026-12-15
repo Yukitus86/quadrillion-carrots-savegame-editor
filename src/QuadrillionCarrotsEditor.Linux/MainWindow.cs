@@ -43,7 +43,7 @@ public sealed class MainWindow : Window, Ui.IHost
 
     public MainWindow()
     {
-        Title = "Quadrillion Carrots – Savegame Editor v1.1";
+        Title = "Quadrillion Carrots – Savegame Editor v1.2";
         Width = 1400; Height = 900; MinWidth = 980; MinHeight = 620;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Background = Ui.R("Bg");
@@ -189,7 +189,7 @@ public sealed class MainWindow : Window, Ui.IHost
         _titleActions.Children.Add(Ui.Segmented(new[] { (true, "EN"), (false, "DE") }, Loc.En, en => Dispatcher.UIThread.Post(() => Loc.Set(en))).M(0, 0, 12, 0));
         _titleActions.Children.Add(Ui.Accent(Loc.T("Speichern", "Save"), SaveAll, "").Tip(Loc.T("Speichern (Strg+S) – legt vorher automatisch ein Backup an", "Save (Ctrl+S) – creates a backup first")));
 
-        _subTitle.Text = Loc.T("SAVEGAME-EDITOR  ·  v1.1", "SAVEGAME EDITOR  ·  v1.1");
+        _subTitle.Text = Loc.T("SAVEGAME-EDITOR  ·  v1.2", "SAVEGAME EDITOR  ·  v1.2");
         BuildFooter();
         UpdatePath();
         UpdateGameStatus();
@@ -209,9 +209,9 @@ public sealed class MainWindow : Window, Ui.IHost
     {
         _pathText.Text = _save == null ? Loc.T("Kein Spielstand geladen", "No save loaded") : GamePaths.Display(_save.Folder);
         _dirtyDot.Fill = _save?.Dirty == true ? Ui.R("Accent") : Ui.R("Leaf");
-        _statusRight.Text = _save == null ? "v1.1"
+        _statusRight.Text = _save == null ? "v1.2"
             : (_save.Dirty ? Loc.T("● Ungespeicherte Änderungen   ·   ", "● Unsaved changes   ·   ") : "") +
-              Loc.T("Geladen ", "Loaded ") + _save.LoadedAt.ToString("HH:mm:ss") + "   ·   v1.1";
+              Loc.T("Geladen ", "Loaded ") + _save.LoadedAt.ToString("HH:mm:ss") + "   ·   v1.2";
     }
 
     private void UpdateGameStatus()

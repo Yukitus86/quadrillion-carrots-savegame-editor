@@ -2,9 +2,9 @@ using System.Globalization;
 
 namespace QCEditor.Core;
 
-public enum MapLayer { Surface, Cave }
+public enum MapLayer { Surface, Cave, Island }
 
-public enum MapKind { Field, SellPoint, Chest, CoinPile, Target, Collectable, KeyPillar, Gate, GreatGate, Fountain, TeleportStone, ChainStone, Elevator, Hatch, Safe, EnergyBall, Prop, Robot, Other }
+public enum MapKind { Field, SellPoint, Chest, CoinPile, Target, Collectable, KeyPillar, Gate, GreatGate, Fountain, TeleportStone, ChainStone, Elevator, Hatch, Safe, EnergyBall, Prop, Robot, Raft, Boss, Other }
 
 public sealed record MapObject(string Guid, string Path, double X, double Y, double Z, MapKind Kind)
 {
@@ -21,7 +21,7 @@ public readonly record struct MSize(double Width, double Height);
 
 /// <summary>
 /// World ↔ map-image geometry and the static object list, both taken from the game files
-/// (WorldMapData_Surface / _Cave and the transforms of the level3 scene).
+/// (WorldMapData_Surface / _Cave / _ForgottenIsland and the transforms of the level3 scene).
 /// </summary>
 public static class MapData
 {
@@ -29,13 +29,27 @@ public static class MapData
     public static readonly MRect SurfaceBounds = new(-19.28, 20.145, 697.774, 426.503);
     public static readonly MRect CaveBounds = new(104.056, 167.949, 215.317, 192.584);
     public const int SurfaceW = 2048, SurfaceH = 1252, CaveW = 2048, CaveH = 1832;
+    // Forgotten Island: added with the Dec 12 2026 game update
+    public static readonly MRect IslandBounds = new(117.615, 446.791, 516.146, 519.484);
+    public const int IslandW = 2035, IslandH = 2048;
 
     // WorldMapData_Cave._captureVolume: centre (211.714, -13.792, 264.241), extents (107.659, 8.643, 96.292)
     public static MapLayer LayerOf(double x, double y, double z)
-        => y < -4.5 && Math.Abs(x - 211.714) <= 108.5 && Math.Abs(z - 264.241) <= 97.5 ? MapLayer.Cave : MapLayer.Surface;
+        => y < -4.5 && Math.Abs(x - 211.714) <= 108.5 && Math.Abs(z - 264.241) <= 97.5 ? MapLayer.Cave
+         : z > IslandBounds.Y ? MapLayer.Island : MapLayer.Surface; // the island map starts where the surface map ends
 
-    public static MRect Bounds(MapLayer l) => l == MapLayer.Cave ? CaveBounds : SurfaceBounds;
-    public static MSize ImageSize(MapLayer l) => l == MapLayer.Cave ? new MSize(CaveW, CaveH) : new MSize(SurfaceW, SurfaceH);
+    public static MRect Bounds(MapLayer l) => l switch { MapLayer.Cave => CaveBounds, MapLayer.Island => IslandBounds, _ => SurfaceBounds };
+    public static MSize ImageSize(MapLayer l) => l switch { MapLayer.Cave => new MSize(CaveW, CaveH), MapLayer.Island => new MSize(IslandW, IslandH), _ => new MSize(SurfaceW, SurfaceH) };
+
+    /// <summary>Layers with their display names, in menu order.</summary>
+    public static (MapLayer Layer, string Name)[] Layers => new[] { MapLayer.Surface, MapLayer.Cave, MapLayer.Island }.Select(l => (l, LayerName(l))).ToArray();
+
+    public static string LayerName(MapLayer l) => l switch
+    {
+        MapLayer.Cave => GameText.T("zone.cave.name", "Höhle", "Cave"),
+        MapLayer.Island => GameText.T("zone.forgotten-island.name", "Vergessene Insel", "Forgotten Island"),
+        _ => Loc.T("Oberfläche", "Surface"),
+    };
 
     /// <summary>World position → pixel on the layer's map image.</summary>
     public static MPoint ToPixel(MapLayer l, double x, double z)
@@ -62,10 +76,11 @@ public static class MapData
         new("c88a857da3344138ab2fafd65379e908", MapLayer.Surface, "zone.hidden-pass.name", "Hidden Pass", "Geheimer Durchgang"),
         new("ed87d6daa59f4a8a870d28ae5a067890", MapLayer.Surface, "zone.leaping-heights.name", "The Mesas", "Die Tafelberge"),
         new("f5a7c144d8c3478e9d256044c2208c3c", MapLayer.Cave, "zone.cave.name", "Cave", "Höhle"),
+        new("51398e3dce9d42acab29a1ca027edefd", MapLayer.Island, "zone.forgotten-island.name", "Forgotten Island", "Vergessene Insel"),
     };
 
     /// <summary>Key the game uses in RevealedMapZones.</summary>
-    public static string RevealKey(MapZone z) => $"Scene 2/{(z.Layer == MapLayer.Cave ? "Cave" : "Surface")}/{z.Guid}";
+    public static string RevealKey(MapZone z) => $"Scene 2/{z.Layer switch { MapLayer.Cave => "Cave", MapLayer.Island => "Forgotten Island", _ => "Surface" }}/{z.Guid}";
 
     private static List<MapObject> _objects;
     public static IReadOnlyList<MapObject> Objects => _objects ??= Load();
@@ -100,8 +115,8 @@ public static class MapData
         var name = path.Split('/').Last();
         if (path.StartsWith("Gates/")) return MapKind.Gate;
         if (path == "6 - The Great Gate") return MapKind.GreatGate;
-        if (path.Contains("/Fields/") || name.StartsWith("Field_")) return MapKind.Field;
-        if (name.StartsWith("SellPoint")) return MapKind.SellPoint;
+        if (path.Contains("/Fields/") || name.StartsWith("Field_") || name == "Elden Mandrake Field") return MapKind.Field;
+        if (name.StartsWith("SellPoint") || name.StartsWith("Boss Sell Point ")) return MapKind.SellPoint;
         if (name.StartsWith("Chest")) return MapKind.Chest;
         if (name.StartsWith("CoinPile")) return MapKind.CoinPile;
         if (name.StartsWith("Target")) return MapKind.Target;
@@ -115,6 +130,8 @@ public static class MapData
         if (name == "Safe") return MapKind.Safe;
         if (name.StartsWith("EnergyBall")) return MapKind.EnergyBall;
         if (name.StartsWith("GiantCarrot")) return MapKind.Prop;
+        if (name.StartsWith("Raft_")) return MapKind.Raft;
+        if (name == "EldenMandrake") return MapKind.Boss;
         if (name.StartsWith("Robot_")) return MapKind.Robot;
         return MapKind.Other;
     }
@@ -149,6 +166,7 @@ public static class MapData
             var a when a.Contains("Great Gate") => "zone.the-grate-gate.name",
             var a when a.Contains("Ambar") => "zone.barn.name",
             var a when a.Contains("BONUS") => "zone.hidden-pass.name",
+            "Zone_Boss" or "Islands" => "zone.forgotten-island.name",
             _ => null,
         };
         return key;

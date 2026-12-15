@@ -1,7 +1,7 @@
 <Window x:Class="QCEditor.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Quadrillion Carrots – Savegame Editor v1.1"
+        Title="Quadrillion Carrots – Savegame Editor v1.2"
         Width="1400" Height="900" MinWidth="980" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource Bg}"

@@ -65,7 +65,7 @@ public sealed class MapView : Grid
         RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
 
         _legend = new StackPanel { Orientation = Orientation.Horizontal };
-        var layerSel = Ui.Segmented(new[] { (MapLayer.Surface, Loc.T("Oberfläche", "Surface")), (MapLayer.Cave, GameText.T("zone.cave.name", "Höhle", "Cave")) }, _layer, l => SetLayer(l));
+        var layerSel = Ui.Segmented(MapData.Layers, _layer, l => SetLayer(l));
         var zoomIn = Ui.Ghost("", () => ZoomBy(1.35, null), "", Loc.T("Hineinzoomen", "Zoom in"));
         var zoomOut = Ui.Ghost("", () => ZoomBy(1 / 1.35, null), "", Loc.T("Herauszoomen", "Zoom out"));
         var fit = Ui.Ghost("", Fit, "", Loc.T("Ganze Karte", "Fit map"));

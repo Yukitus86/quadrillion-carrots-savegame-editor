@@ -11,7 +11,7 @@ namespace QCEditor.Core;
 /// </summary>
 public static class GameAssets
 {
-    private const int CacheVersion = 2;
+    private const int CacheVersion = 3;
 
     public static string DataDir { get; private set; }
     public static string CacheDir { get; private set; }
@@ -42,12 +42,13 @@ public static class GameAssets
         ["5636a5e7c3e74b63b5ccec55ccfddb69"] = "Zone_Barn",
         ["c88a857da3344138ab2fafd65379e908"] = "Zone_Bonus",
         ["f5a7c144d8c3478e9d256044c2208c3c"] = "Map_Cave",
+        ["51398e3dce9d42acab29a1ca027edefd"] = "Zone_ForgottenIsland",
     };
 
     public static string IconPath(string name) => !Ready ? null
         : Existing(Path.Combine(CacheDir, "icons", Safe(name) + ".png"))
           ?? (name == "Map layer icon" ? Existing(Path.Combine(CacheDir, "icons", "MapLayer_Normal.png")) : null); // sprite renamed in the Dec 12 2026 update
-    public static string MapPath(MapLayer l) => Ready ? Existing(Path.Combine(CacheDir, "map", l == MapLayer.Cave ? "cave.png" : "surface.png")) : null;
+    public static string MapPath(MapLayer l) => Ready ? Existing(Path.Combine(CacheDir, "map", l switch { MapLayer.Cave => "cave.png", MapLayer.Island => "island.png", _ => "surface.png" })) : null;
     public static string FogPath(string zoneGuid) => Ready ? Existing(Path.Combine(CacheDir, "map", "zone_" + zoneGuid + ".png")) : null;
     public static string TextsPath => Ready ? Existing(Path.Combine(CacheDir, "loc.tsv")) : null;
 
@@ -154,6 +155,7 @@ public static class GameAssets
                 {
                     if (t.W == MapData.SurfaceW && t.H == MapData.SurfaceH) Png.Save(Textures.Load(o, dataDir), Path.Combine(outDir, "surface.png"));
                     else if (t.W == MapData.CaveW && t.H == MapData.CaveH) Png.Save(Textures.Load(o, dataDir), Path.Combine(outDir, "cave.png"));
+                    else if (t.W == MapData.IslandW && t.H == MapData.IslandH) Png.Save(Textures.Load(o, dataDir), Path.Combine(outDir, "island.png"));
                 }
                 else if (t.W >= 1024)
                     Png.Save(Textures.Load(o, dataDir).Downscale(2), Path.Combine(outDir, "zone_" + fogNames[name] + ".png"));

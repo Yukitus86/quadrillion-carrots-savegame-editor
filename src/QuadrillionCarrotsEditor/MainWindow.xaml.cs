@@ -160,7 +160,7 @@ public partial class MainWindow : Window, Ui.IHost
         save.ToolTip = Loc.T("Speichern (Strg+S) – legt vorher automatisch ein Backup an", "Save (Ctrl+S) – creates a backup first");
         TitleActions.Children.Add(save);
 
-        SubTitle.Text = Loc.T("SAVEGAME-EDITOR  ·  v1.1", "SAVEGAME EDITOR  ·  v1.1");
+        SubTitle.Text = Loc.T("SAVEGAME-EDITOR  ·  v1.2", "SAVEGAME EDITOR  ·  v1.2");
         BuildFooter();
         UpdatePath();
         UpdateGameStatus();
@@ -185,9 +185,9 @@ public partial class MainWindow : Window, Ui.IHost
         PathText.Text = _save == null ? Loc.T("Kein Spielstand geladen", "No save loaded") : GamePaths.Display(_save.Folder);
         DirtyDot.Fill = _save?.Dirty == true ? (Brush)FindResource("Accent") : (Brush)FindResource("Leaf");
         DirtyDot.ToolTip = _save?.Dirty == true ? Loc.T("Ungespeicherte Änderungen", "Unsaved changes") : Loc.T("Alles gespeichert", "All saved");
-        StatusRight.Text = _save == null ? "v1.1"
+        StatusRight.Text = _save == null ? "v1.2"
             : (_save.Dirty ? Loc.T("● Ungespeicherte Änderungen   ·   ", "● Unsaved changes   ·   ") : "") +
-              Loc.T("Geladen ", "Loaded ") + _save.LoadedAt.ToString("HH:mm:ss") + "   ·   v1.1";
+              Loc.T("Geladen ", "Loaded ") + _save.LoadedAt.ToString("HH:mm:ss") + "   ·   v1.2";
     }
 
     private void UpdateGameStatus()

@@ -3,7 +3,7 @@
 #   release\v<version>\Windows\QuadrillionCarrotsEditor-v<version>-Windows.zip
 #   release\v<version>\Linux\QuadrillionCarrotsEditor                        (Avalonia, self-contained single file)
 #   release\v<version>\Linux\QuadrillionCarrotsEditor-v<version>-Linux-x64.tar.gz
-param([string]$Version = "1.1")
+param([string]$Version = "1.2")
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 

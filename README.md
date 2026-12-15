@@ -2,7 +2,7 @@
 
 # 🥕 Quadrillion Carrots – Savegame Editor
 
-**Release 1.1 · Windows & Linux / Steam Deck · English & Deutsch**
+**Release 1.2 · Windows & Linux / Steam Deck · English & Deutsch**
 
 [![Latest release](https://badgen.net/github/tag/Yukitus86/quadrillion-carrots-savegame-editor?label=release&color=blue)](../../releases/latest)
 [![Downloads](https://badgen.net/github/assets-dl/Yukitus86/quadrillion-carrots-savegame-editor/total)](../../releases)
@@ -41,7 +41,7 @@ with the game's **own icons and texts**, in a dark futuristic HUD design.
 
 | | |
 |---|---|
-| 🗺️ **In-game map** | Every field, sell point, chest, coin pile, target, collectable, gate, teleport stone, robot and your own position – clickable, zoomable, with surface and cave layer and the game's fog of war. |
+| 🗺️ **In-game map** | Every field, sell point, chest, coin pile, target, collectable, gate, teleport stone, robot and your own position – clickable, zoomable, with surface, cave and Forgotten Island layer and the game's fog of war. |
 | ⬆️ **All 59 upgrades** | In 14 groups with the game's icons, names and descriptions, values and costs per level. One click sets a level. |
 | 🔧 **Tools** | Unlock / equip all 9 tools (incl. the hidden Drone Swarm and the Golden Grenade Launcher) and edit tool statistics. |
 | 🤖 **Robots** | Change type, wake up, repair broken robots, show on map, bring to you or teleport yourself next to them. |
@@ -65,8 +65,8 @@ Go to **[Releases](https://github.com/Yukitus86/quadrillion-carrots-savegame-edi
 
 | System | File | Size |
 |---|---|---|
-| **Windows 10 / 11** | `QuadrillionCarrotsEditor-v1.1-Windows.zip` (contains one `.exe`) | ~53 MB |
-| **Linux / Steam Deck** | `QuadrillionCarrotsEditor-v1.1-Linux-x64.tar.gz` | ~40 MB |
+| **Windows 10 / 11** | `QuadrillionCarrotsEditor-v1.2-Windows.zip` (contains one `.exe`) | ~53 MB |
+| **Linux / Steam Deck** | `QuadrillionCarrotsEditor-v1.2-Linux-x64.tar.gz` | ~40 MB |
 
 Nothing else needs to be installed – .NET is included in the single file.
 
@@ -85,9 +85,9 @@ Nothing else needs to be installed – .NET is included in the single file.
 > report whether it works.
 
 1. Steam Deck: switch to **Desktop Mode** (Power button → *Switch to Desktop*).
-2. Download `QuadrillionCarrotsEditor-v1.1-Linux-x64.tar.gz` and extract it (right-click → *Extract here*), or in a terminal:
+2. Download `QuadrillionCarrotsEditor-v1.2-Linux-x64.tar.gz` and extract it (right-click → *Extract here*), or in a terminal:
    ```bash
-   tar -xzf QuadrillionCarrotsEditor-v1.1-Linux-x64.tar.gz
+   tar -xzf QuadrillionCarrotsEditor-v1.2-Linux-x64.tar.gz
    ./QuadrillionCarrotsEditor
    ```
 3. If it doesn't start by double-click: right-click the file → *Properties → Permissions →* tick *Is executable*
@@ -141,7 +141,7 @@ Counts and statistics per robot type, and one card per robot: type, sleeping, on
 ### World & map
 ![World & map](docs/screenshots/world.jpg)
 
-- **Mouse wheel** zooms, **drag** pans, **Surface / Cave** switches the layer, the chips on top show or hide categories
+- **Mouse wheel** zooms, **drag** pans, **Surface / Cave / Forgotten Island** switches the layer, the chips on top show or hide categories
   (with *done / total* counters).
 - **Click a pin** → the panel on the right shows details and actions, for example:
   *Harvest fully* for a field, *Unlocked / Locked* for a sell point, *Opened* for a chest, *Collected* for a coin pile.
@@ -252,6 +252,12 @@ If Steam Cloud asks which save to keep, choose the **local** one.
 
 ## Changelog
 
+**1.2** – Forgotten Island (free expansion of Dec 12, 2026, checked with the game build of Dec 13)
+- World map: new *Forgotten Island* layer with the game's own map and fog, next to *Surface* and *Cave*.
+- New map objects: boss arena field, 3 boss sell points, 3 chests, 3 coin piles, floating rafts and the boss itself.
+- The boss field is now listed under *Forgotten Island* instead of *Without map position*.
+- Saves with the new `BalloonBridges` field load and save losslessly.
+
 **1.1** – support for the game update of Dec 12, 2026
 - Boss fights (*Elden Mandrake*) on the Creatures page: health, partial damage, awakening / reward state, *1 HP* and *Reset fight*.
 - Robots: new *Broken* flag per robot and *Repair all*.
@@ -267,10 +273,10 @@ If Steam Cloud asks which save to keep, choose the **local** one.
 Requires the .NET 10 SDK.
 
 ```powershell
-.\publish.ps1 -Version 1.1
+.\publish.ps1 -Version 1.2
 ```
 
-Creates `release\v1.1\Windows\…` and `release\v1.1\Linux\…`.
+Creates `release\v1.2\Windows\…` and `release\v1.2\Linux\…`.
 `src/QuadrillionCarrotsEditor` is the Windows (WPF) app; `src/QuadrillionCarrotsEditor.Linux` (Avalonia) shares the
 save format code, game data and all pages with it.
 
@@ -289,7 +295,7 @@ save format code, game data and all pages with it.
 
 <div align="center">
 
-**Release 1.1** · Fan-made tool, not affiliated with OWN IT SOLUTIONS or TryMyGames.
+**Release 1.2** · Fan-made tool, not affiliated with OWN IT SOLUTIONS or TryMyGames.
 No game files are included – map, icons and texts are read from your own installation at runtime.
 
 </div>

@@ -200,7 +200,7 @@ d9a8170c1e934088a43843436905b5f1	A - Ambar/Safe	183.17	24.39	234.62
 56a2d46828e64250b86dc0aca53fd0d6	5 - The Mesas/Robots/Robot_Collector_02	366.81	18.31	133.73
 2024670bb6984a8c9a3e8321de7ea9c8	Location BONUS/Robot_Collector	144.08	23.43	171.92
 13d4fbf986244c8e9483f5b344a03c2e	4 - The Maze/Robot_Plucker_01	347.24	24.32	299.75
-53c2a2c5ca7a419b9deb7cc712550edd	3 - Cave/Robot_Plucker	194.57	-12.2	273.92
+53c2a2c5ca7a419b9deb7cc712550edd	3 - Cave/Robot_Plucker	155.52	-11.44	206.26
 29e2688dffee45fdacda3c381a1583ec	2 - Terraced Hills/Robots/Robot_Plucker	105.25	31.5	142.72
 057013268f8c43ad862dbdd1b13bf079	4 - The Maze/Robot_Collector	224.4	23.86	398.76
 99808e9c15584088adf8eb909fc3f646	6 - The Great Gate/Robot_Plucker_01	515.13	30.04	133.31
@@ -266,3 +266,23 @@ f397c4a803664deaa0e2cb261ecec29d	Chests/Chest_08	101.42	34.6	115.37
 0c25dbe21f444ca88783b85af0f6ef67	Chests/Chest_10	267.5	26.6	351.03
 489ab372f38e4c49b4c4a20993f7e5a3	Chests/Chest_05	17.91	15.98	307.55
 86064f0b8f0548d9a7dafc563c82e91c	A - Ambar/CaveElevator/Elevator_Spline/Elevator_Platform	204.48	27.29	279.95
+b93fc0d9c82a4223ba0914c5eefca80c	Islands/Raft_Floating	325.16	27	422.12
+f3f6e93ac078478ebbc78f6ce89ee917	Islands/Raft_Floating_02	369.9	34.5	507.72
+37f2d3b90a5642929d7b35678eab0f23	Islands/Raft_Floating_01	333.79	33	466.07
+06394b15c0b04f2d95bcc8e94bf9d0b9	Zone_Boss/Rafts/Raft_Damage_01	380.1	47.66	788.1
+bbeb7189e8ee422786abcc97616dda7d	Zone_Boss/Rafts/Raft_Damage	381.3	41.2	754.1
+5114c8e2d96d48eca39c4a40aa3abc94	Zone_Boss/EldenMandrakeEncouunter/Boss Sell Points/Boss Sell Point 1	345.91	25	760.29
+619bef025bb943dba506c4dbb53c0408	Zone_Boss/EldenMandrakeEncouunter/Boss Sell Points/Boss Sell Point 2	371.41	25	806.05
+51398e3dce9d42acab29a1ca027edefd	Zone_Boss	368	25	775.4
+117edb54e0ba4755b91b02da7e864a59	Zone_Boss/EldenMandrakeEncouunter/EldenMandrake	369.58	25	776.5
+1346786a3c9849d0aa3a30c6a09e683e	Zone_Boss/Elden Mandrake Field	369.58	25	776.5
+89d64e92727c41908630d9e85c1e99b2	Zone_Boss/Rafts/Raft_Damage_02	356.7	55.08	812.5
+567c67a1ef274bb185f492e2f0f21f26	Zone_Boss/Rafts/Raft_Damage_03	333.9	43.3	764.5
+6595df8f039544f9994e76bf07407975	0 - Skylight Field/CoinPile_20	444.49	21.54	147.94
+a145914c6d694fa8b4c4c4589d99b263	0 - Skylight Field/CoinPile_21	444.33	21.53	148.32
+bab2e8cf077a4fa7bccb198a7920166a	0 - Skylight Field/CoinPile_22	444.09	21.59	147.75
+af422617c96f4ea291997dd3d6cea8be	Zone_Boss/Rafts/Raft_Damage_04	413.7	46.86	779.2
+2a65d3001b36437db91f40bfc8f5ea79	Zone_Boss/EldenMandrakeEncouunter/Boss Sell Points/Boss Sell Point 3	401.45	25	766.19
+33780b00b36e4271aa73452ee31922a2	Chest	384.33	24.18	597.22
+58b9e4880b504269893fe5f57cb5b399	Chests/Chest_17	470.82	20.09	114.81
+38e53d3935384cf6b3f10df5b91791a2	Chest_01	313.9	24.65	763.73

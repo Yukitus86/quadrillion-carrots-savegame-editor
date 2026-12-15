@@ -30,7 +30,7 @@ public sealed record MapCategory(string Key, string Label, string Glyph, Color C
 
 /// <summary>
 /// Interactive in-game map: the game's own top-down render, fog over unrevealed zones, zoom (wheel), pan (drag),
-/// surface/cave layers, category filters and clickable markers.
+/// surface/cave/island layers, category filters and clickable markers.
 /// </summary>
 public sealed class MapView : Grid
 {
@@ -68,7 +68,7 @@ public sealed class MapView : Grid
 
         // ---------- toolbar
         _legend = new StackPanel { Orientation = Orientation.Horizontal };
-        var layerSel = Ui.Segmented(new[] { (MapLayer.Surface, Loc.T("Oberfläche", "Surface")), (MapLayer.Cave, GameText.T("zone.cave.name", "Höhle", "Cave")) },
+        var layerSel = Ui.Segmented(MapData.Layers,
             _layer, l => SetLayer(l));
         var zoomIn = Ui.Ghost("", () => ZoomBy(1.35, null), "", Loc.T("Hineinzoomen", "Zoom in"));
         var zoomOut = Ui.Ghost("", () => ZoomBy(1 / 1.35, null), "", Loc.T("Herauszoomen", "Zoom out"));
