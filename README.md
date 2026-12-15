@@ -151,6 +151,10 @@ Counts and statistics per robot type, and one card per robot: type, sleeping, on
 
 ![Map close-up](docs/screenshots/map-closeup.jpg)
 
+The *Forgotten Island* layer with boss arena, boss sell points and chests:
+
+![Forgotten Island](docs/screenshots/island.jpg)
+
 ### Creatures & hazards
 ![Creatures](docs/screenshots/creatures.jpg)
 
